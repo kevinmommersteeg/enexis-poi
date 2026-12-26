@@ -44,7 +44,7 @@ header button{border-color:#fff;color:#fff;flex:none}
 </style>
 <header><div class="w">
 <div class="top"><div><h1>Enexis POI</h1><p class="by">By Kevin Mommersteeg ©</p></div><button id="tab" type="button">Instellingen</button></div>
-<div id="find"><div class="zoek"><input id="q" type="search" aria-label="Zoek station" placeholder="Stationsnummer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="leeg" type="button" aria-label="Zoekbalk leegmaken" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+<div id="find"><div class="zoek"><svg class="lens" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" aria-label="Zoek station" placeholder="Nummer, adres of plaats" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="leeg" type="button" aria-label="Zoekbalk leegmaken" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 <p id="count" aria-live="polite">Lijst laden…</p></div>
 </div></header>
 
@@ -74,7 +74,7 @@ main{padding-block:20px 48px}
 .soft strong{color:var(--acc)}.one .soft strong{color:var(--lim)}
 #uitleg{padding:6px 0 12px}
 </style>
-<div id="soort" role="group" aria-label="Kies een lijst"><button type="button" data-l="recent">Recent</button><button type="button" data-l="fav">Favorieten</button><button type="button" data-l="buurt">In de buurt</button></div>
+<div id="soort" role="group" aria-label="Kies een lijst"><button type="button" data-l="recent"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent</button><button type="button" data-l="fav"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.500 2.400C20.500 15 12 20 12 20z"/></svg>Favorieten</button><button type="button" data-l="buurt"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>In de buurt</button></div>
 <div id="vak" hidden><ul id="top"></ul><div id="kaart"><p id="geenkaart"></p></div></div>
 <style>
 #vak{background:var(--blue);border-radius:14px;overflow:hidden;margin-bottom:10px;isolation:isolate}
@@ -120,8 +120,42 @@ main{padding-block:20px 48px}
 </div>
 <style>#tip{margin-top:28px;padding:14px 16px;border:2px solid var(--line);border-radius:10px;display:grid;gap:10px;justify-items:start}footer{margin-top:36px}</style>
 <div id="tip" hidden><p>Zet Enexis POI als app op je iPhone: tik in Safari op <strong>Deel</strong> en kies <strong>Zet op beginscherm</strong>. Zoeken werkt dan ook zonder internet.</p><button id="tipweg" type="button">Begrepen</button></div>
-<footer class="soft">Gemaakt door Kevin Mommersteeg. Geen officiële app van Enexis. De stationslijst is openbare data van Enexis. Controleer de locatie altijd zelf en houd je onderweg aan de verkeersregels.<br>Versie 1.5</footer>
+<footer class="soft">Gemaakt door Kevin Mommersteeg. Geen officiële app van Enexis. De stationslijst is openbare data van Enexis. Controleer de locatie altijd zelf en houd je onderweg aan de verkeersregels.<br>Versie 1.6</footer>
 </main>
+<style>
+/* ---------- vormgeving 1.6 ---------- */
+:root{--rand:light-dark(#e3e8f1,#25314b);--vlak:light-dark(#fff,#121a2c);--schaduw:0 1px 2px #00246c0f,0 6px 18px #00246c12}
+button,.go,.file{border-radius:14px;transition:transform .12s}button:active,.go:active{transform:scale(.97)}
+input,select,textarea{border-radius:14px}
+header{background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='260' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M-20 70L250 20 520 120 800 40M120 280L250 20M520 120L430 280M520 120L690 280M-20 200L190 150 470 205 800 150'/%3E%3Cg fill='%23fff' fill-opacity='.13' stroke='none'%3E%3Ccircle cx='250' cy='20' r='5'/%3E%3Ccircle cx='520' cy='120' r='5'/%3E%3Ccircle cx='190' cy='150' r='4'/%3E%3Ccircle cx='470' cy='205' r='4'/%3E%3C/g%3E%3C/svg%3E") center top/max(760px,100%) auto no-repeat;border:0;padding-block:20px 46px}
+header #tab{border-radius:99px;border-width:1.5px;background:#ffffff1a;padding-inline:18px}
+h1{font-size:28px;letter-spacing:-.02em}h2{letter-spacing:-.01em}
+#q{border-radius:20px;padding-left:54px;box-shadow:0 8px 24px #0006}#q::placeholder{font-size:19px}
+#leeg{border-radius:99px}.lens{position:absolute;left:19px;top:22px;color:#00246c;pointer-events:none}
+main.w{position:relative;margin-top:-28px;padding-top:34px;background:var(--bg);border-radius:28px 28px 0 0}
+main::before{content:"";position:absolute;top:12px;left:50%;width:48px;height:5px;margin-left:-24px;border-radius:9px;background:linear-gradient(90deg,var(--mag) 50%,var(--lim) 50%)}
+#soort{display:flex;margin-bottom:22px}
+#soort button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;border:1.5px solid var(--rand);background:var(--vlak);font-size:15px;padding:8px;white-space:nowrap}
+#soort svg{width:15px;flex:none}
+#soort [aria-pressed=true]{background:var(--mag);border-color:var(--mag);box-shadow:0 5px 14px #df00744d}
+#head{margin-bottom:12px}#wis{border-radius:99px;border:0;background:light-dark(#eef2f9,#1a2540);min-height:44px;font-size:15px}
+:is(#list,#top) li{border:1.5px solid var(--rand);border-radius:20px;background:var(--vlak);box-shadow:var(--schaduw);padding:14px 14px 14px 18px!important;margin-bottom:12px}
+:is(#list,#top) b{letter-spacing:-.01em}
+.one .rechts{display:block}.rechts{display:grid;justify-items:end;gap:8px;align-self:center}
+.km{color:var(--acc);font-weight:800;font-size:16px;white-space:nowrap;padding-right:4px}
+#list .go{border-radius:99px;padding:8px 16px;font-size:16px}#list .go svg{width:15px}
+.open{border-radius:8px}
+#vak{border-radius:24px;box-shadow:0 10px 30px #00246c38;margin-bottom:22px}
+#vak li.one{position:relative;border:0;border-radius:0;box-shadow:none;margin:0;padding:22px 20px 10px!important}
+.one b{letter-spacing:-.02em;padding-right:96px}
+.one .km{position:absolute;right:18px;top:27px;color:var(--lim);background:#ffffff1a;border-radius:99px;padding:3px 12px}
+#top .one .rechts{display:block;justify-self:stretch;width:100%}#top .one .go{border-radius:16px;min-height:60px;width:100%}
+#msg{border-radius:16px;border-width:1.5px}
+#vman>section,#vman>section+section{border:1.5px solid var(--rand);border-radius:20px;background:var(--vlak);box-shadow:var(--schaduw);padding:20px 18px;margin-bottom:16px}
+#tip{border-radius:20px!important}footer{font-size:14px!important}
+@media(max-width:375px){#soort svg{display:none}}
+</style>
+
 
 <script src="data.js"></script>
 <script>
@@ -204,7 +238,7 @@ const rad=Math.PI/180;
 function afstand(r){if(!pos||r[3]==null)return null;const x=(r[4]-pos.lng)*rad*Math.cos((r[3]+pos.lat)/2*rad),y=(r[3]-pos.lat)*rad;return 6371*Math.hypot(x,y)}
 function meet(){for(const s of all)s.d=afstand(s.r)}
 const km=d=>d==null?'':d<1?Math.max(10,Math.round(d*100)*10)+' m':d.toLocaleString('nl-NL',{maximumFractionDigits:d<10?1:0})+' km';
-const regel=s=>esc(place(s.r))+(s.d!=null?' · <strong>'+km(s.d)+'</strong>':'');
+const regel=s=>esc(place(s.r)),ver=s=>s.d!=null?'<strong class="km">'+km(s.d)+'</strong>':'';
 function dichtbij(){for(const g of[3,15,60,1e9]){const p=all.filter(s=>s.d!=null&&s.d<g);if(p.length>=25||g>1e8)return p.sort((a,b)=>a.d-b.d).slice(0,25)}}
 function plaatsbepaling(ok,fout){if(!navigator.geolocation)return fout({code:2});navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude,t:Date.now()}),fout,{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
 // De locatie wordt alleen opgevraagd na een tik op In de buurt, en blijft op de telefoon
@@ -238,7 +272,7 @@ function draw(){const v=$('q').value.trim(),nl=n=>n.toLocaleString('nl-NL');let 
  $('uitleg').textContent=u;$('uitleg').hidden=!u;
  $('empty').hidden=!!all.length||!ready;
  $('count').textContent=!all.length?(ready?'De lijst is nog leeg.':'Lijst laden…'):!v?(demo?'Voorbeeldlijst met verzonnen nummers: probeer 1001':nl(all.length)+(all.length===1?' station':' stations')+' in de lijst'):!hits.length?'Geen station gevonden voor “'+v+'”':hits.length>50?nl(hits.length)+' gevonden, de eerste 50 staan hieronder':nl(hits.length)+' gevonden';
- const li=shown.map((s,i)=>i>=nh?`<li class="hist"><button class="open" type="button" data-k="${i}" aria-label="Open ${esc(s.r[0])}"><b>${esc(s.r[0])}</b><span class="soft">${regel(s)}</span></button><a class="go" href="${esc(url(s.r))}" target="_blank" rel="noopener" data-i="${i}" aria-label="Navigeer naar ${esc(s.r[0])}">Navigeer</a></li>`:`<li class="${big&&!i?'one':''}"><div><b>${esc(s.r[0])}</b><span class="soft">${regel(s)}</span></div><a class="go" data-i="${i}" href="${esc(url(s.r))}" target="_blank" rel="noopener" aria-label="Navigeer naar ${esc(s.r[0])}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 2 9l7 2 2 7z" fill="currentColor"/></svg>${nav==='tesla'?'Stuur naar Tesla':'Navigeer'}</a><div class="acts">${big&&!i?`<button class="ed" type="button" data-f="${i}" aria-pressed="${fav.includes(s.n)}">${fav.includes(s.n)?'Favoriet verwijderen':'Favoriet'}</button><button class="ed" type="button" data-s="${i}">Delen</button>`:`<button class="ed" type="button" data-k="${i}">Toon op kaart</button>`}<button class="ed" type="button" data-e="${i}">Locatie aanpassen</button></div></li>`);
+ const li=shown.map((s,i)=>i>=nh?`<li class="hist"><button class="open" type="button" data-k="${i}" aria-label="Open ${esc(s.r[0])}"><b>${esc(s.r[0])}</b><span class="soft">${regel(s)}</span></button><div class="rechts">${ver(s)}<a class="go" href="${esc(url(s.r))}" target="_blank" rel="noopener" data-i="${i}" aria-label="Navigeer naar ${esc(s.r[0])}">Navigeer</a></div></li>`:`<li class="${big&&!i?'one':''}"><div><b>${esc(s.r[0])}</b><span class="soft">${regel(s)}</span></div><div class="rechts">${ver(s)}<a class="go" data-i="${i}" href="${esc(url(s.r))}" target="_blank" rel="noopener" aria-label="Navigeer naar ${esc(s.r[0])}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M18 2 2 9l7 2 2 7z" fill="currentColor"/></svg>${nav==='tesla'?'Stuur naar Tesla':'Navigeer'}</a></div><div class="acts">${big&&!i?`<button class="ed" type="button" data-f="${i}" aria-pressed="${fav.includes(s.n)}">${fav.includes(s.n)?'Favoriet verwijderen':'Favoriet'}</button><button class="ed" type="button" data-s="${i}">Delen</button>`:`<button class="ed" type="button" data-k="${i}">Toon op kaart</button>`}<button class="ed" type="button" data-e="${i}">Locatie aanpassen</button></div></li>`);
  $('vak').hidden=!big;$('top').innerHTML=big?li.shift():'';$('list').innerHTML=li.join('');kaart(big?shown[0]:null)}
 $('q').oninput=()=>{say('');draw()};
 $('wis').onclick=()=>{clearTimeout(ht);recent=[];try{localStorage.removeItem('recent')}catch{}draw();say('Geschiedenis gewist.')};
