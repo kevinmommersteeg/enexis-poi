@@ -1,0 +1,529 @@
+/* Enexis POI
+   1. Kleuren      2. Basis         3. Bovenbalk en zoekveld   4. Zoekscherm
+   5. Route        6. Instellingen  7. Kleine schermen         8. Gekantelde telefoon */
+
+/* ---------- 1. Kleuren ---------- */
+
+/* light-dark() kiest vanzelf de eerste kleur bij een licht thema en de tweede bij een donker thema. */
+:root {
+  color-scheme: light dark;
+
+  --marineblauw: #00246c;
+  --magenta: #df0074;
+  --limoen: #bedc00;
+
+  --achtergrond: light-dark(#fff, #0a0f1d);
+  --vlak: light-dark(#fff, #121a2c);
+  --invoerveld: light-dark(#fff, #141e33);
+  --blauw-vlak: light-dark(#00246c, #0b2f80);
+
+  --tekst: light-dark(#10192b, #eef3fb);
+  --tekst-zacht: light-dark(#55617a, #a9b6cd);
+  --tekst-knop: light-dark(#00246c, #b9cbf7);
+  --tekst-accent: light-dark(#c90069, #ff7dbd);
+  --tekst-fout: light-dark(#b3201a, #ff9a92);
+
+  --rand: light-dark(#e3e8f1, #25314b);
+  --rand-invoer: light-dark(#d5dbe6, #2a3650);
+  --schaduw: 0 1px 2px #00246c0f, 0 6px 18px #00246c12;
+}
+
+/* ---------- 2. Basis ---------- */
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--achtergrond);
+  color: var(--tekst);
+  font: 17px/1.5 Overpass, "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+h2 { font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+label { display: block; font-size: 15px; font-weight: 600; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 2px solid var(--rand-invoer);
+  border-radius: 14px;
+  background: var(--invoerveld);
+}
+
+/* .knop is een link die eruitziet als een knop. */
+button, .knop, .bestandsknop {
+  min-height: 46px;
+  padding: 9px 16px;
+  border: 2px solid var(--tekst-knop);
+  border-radius: 14px;
+  background: none;
+  color: var(--tekst-knop);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s;
+}
+button:active, .knop:active { transform: scale(.97); }
+button:disabled { opacity: .5; cursor: default; }
+.hoofdknop { background: var(--blauw-vlak); border-color: var(--blauw-vlak); color: #fff; }
+
+:focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; }
+
+/* Vaste breedte in het midden, voor de bovenbalk en de inhoud. */
+.inhoud { max-width: 760px; margin: auto; padding-inline: 16px; }
+
+.bijschrift { color: var(--tekst-zacht); font-size: 15px; }
+
+/* Nummer met daarachter het label Station of Verdeelkast. */
+.nummerregel { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.nummerregel b { overflow-wrap: anywhere; }
+
+.label {
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: light-dark(#00246c12, #b9cbf71f);
+  color: light-dark(#00246c, #b9cbf7);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.label.verdeelkast {
+  background: light-dark(#bedc0040, #bedc0021);
+  color: light-dark(#55600a, #d6e86a);
+}
+
+#melding {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--tekst-knop);
+  border-radius: 16px;
+}
+#melding.fout { border-color: var(--tekst-fout); color: var(--tekst-fout); }
+
+#iphone-tip {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 28px;
+  padding: 14px 16px;
+  border: 2px solid var(--rand-invoer);
+  border-radius: 20px;
+}
+
+footer { margin-top: 36px; color: var(--tekst-zacht); font-size: 14px; }
+
+/* ---------- 3. Bovenbalk en zoekveld ---------- */
+
+/* De achtergrond is een tekening van een elektriciteitsnet: lijnen met knooppunten. */
+header {
+  padding-block: 20px 46px;
+  background: var(--blauw-vlak) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='260' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M-20 70L250 20 520 120 800 40M120 280L250 20M520 120L430 280M520 120L690 280M-20 200L190 150 470 205 800 150'/%3E%3Cg fill='%23fff' fill-opacity='.13' stroke='none'%3E%3Ccircle cx='250' cy='20' r='5'/%3E%3Ccircle cx='520' cy='120' r='5'/%3E%3Ccircle cx='190' cy='150' r='4'/%3E%3Ccircle cx='470' cy='205' r='4'/%3E%3C/g%3E%3C/svg%3E") center top / max(760px, 100%) auto no-repeat;
+  color: #fff;
+}
+header :focus-visible { outline-color: var(--limoen); }
+
+.bovenbalk { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.maker { margin-top: 3px; font-size: 13px; line-height: 1.3; }
+
+.bovenbalk-knoppen { display: flex; flex: none; gap: 8px; }
+.bovenbalk-knoppen button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1.5px solid #fff;
+  border-radius: 99px;
+  color: #fff;
+}
+#instellingen-knop { padding-inline: 18px; background: #ffffff1a; }
+#route-knop { background: var(--magenta); border-color: var(--magenta); }
+#routeteller {
+  padding: 4px 7px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--marineblauw);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.zoekbalk { position: relative; }
+.vergrootglas { position: absolute; left: 19px; top: 22px; color: #00246c; pointer-events: none; }
+
+#zoekveld {
+  height: 66px;
+  padding-left: 54px;
+  padding-right: 60px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px #0006;
+  color: #10192b;
+  font-size: 26px;
+  font-weight: 600;
+}
+#zoekveld::placeholder { color: #66718a; font-size: 19px; font-weight: 400; }
+#zoekveld::-webkit-search-cancel-button { display: none; } /* we hebben een eigen kruisje */
+
+#zoekveld-legen {
+  position: absolute;
+  right: 6px;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  color: #44506a;
+}
+
+#aantal { margin-top: 10px; font-size: 15px; }
+
+/* De witte inhoud schuift met ronde hoeken over de blauwe balk heen. */
+main {
+  position: relative;
+  padding-block: 34px 48px;
+  border-radius: 28px 28px 0 0;
+  background: var(--achtergrond);
+}
+main.inhoud { margin-top: -28px; }
+main::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 48px;
+  height: 5px;
+  margin-left: -24px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--magenta) 50%, var(--limoen) 50%);
+}
+
+/* ---------- 4. Zoekscherm ---------- */
+
+#lijstkeuze { display: flex; gap: 8px; margin-bottom: 22px; }
+#lijstkeuze button {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1.5px solid var(--rand);
+  border-radius: 99px;
+  background: var(--vlak);
+  font-size: 15px;
+  white-space: nowrap;
+}
+#lijstkeuze svg { flex: none; width: 15px; }
+#lijstkeuze [aria-pressed=true] {
+  border-color: var(--magenta);
+  background: var(--magenta);
+  box-shadow: 0 5px 14px #df00744d;
+  color: #fff;
+}
+
+#lijstkop { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+#lijst-uitleg { padding: 6px 0 12px; }
+#geschiedenis-wissen {
+  min-height: 44px;
+  border: 0;
+  border-radius: 99px;
+  background: light-dark(#eef2f9, #1a2540);
+  font-size: 15px;
+}
+
+/* Kaartjes: tekst links, afstand en Navigeer rechts, overige knoppen eronder. */
+#lijst li, #geopend li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+}
+#lijst li {
+  margin-bottom: 12px;
+  padding: 14px 14px 14px 18px;
+  border: 1.5px solid var(--rand);
+  border-radius: 20px;
+  background: var(--vlak);
+  box-shadow: var(--schaduw);
+}
+#lijst b, #geopend b { font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+#lijst b { font-size: 21px; }
+
+.rechterkant { display: grid; justify-items: end; align-self: center; gap: 8px; }
+.afstand { padding-right: 4px; color: var(--tekst-accent); font-size: 16px; font-weight: 800; white-space: nowrap; }
+.rechterkant .knop { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+#lijst .knop {
+  padding: 8px 16px;
+  border-color: var(--blauw-vlak);
+  border-radius: 99px;
+  background: var(--blauw-vlak);
+  color: #fff;
+  font-size: 16px;
+}
+#lijst .knop svg { width: 15px; }
+
+.acties { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 0 18px; }
+.tekstknop { min-height: 44px; padding: 0; border: 0; font-size: 15px; text-decoration: underline; }
+.openknop { width: 100%; padding: 6px 0; border: 0; border-radius: 8px; color: inherit; font-weight: 400; text-align: left; }
+
+/* Het geopende station of de geopende kast. */
+#geopend-vak {
+  margin-bottom: 22px;
+  border-radius: 24px;
+  background: var(--blauw-vlak);
+  box-shadow: 0 10px 30px #00246c38;
+  overflow: hidden;
+  isolation: isolate; /* zorgt dat de kaart in Safari ook ronde hoeken krijgt */
+}
+#geopend li { position: relative; grid-template-columns: minmax(0, 1fr); padding: 22px 20px 10px; color: #fff; }
+#geopend b { font-size: 38px; }
+#geopend .nummerregel { padding-right: 92px; } /* ruimte voor de afstand rechtsboven */
+#geopend .label { background: #ffffff24; color: #fff; }
+#geopend .bijschrift, #geopend .tekstknop { color: #fff; }
+#geopend .rechterkant { display: block; }
+#geopend .afstand {
+  position: absolute;
+  right: 18px;
+  top: 27px;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: #ffffff1a;
+  color: var(--limoen);
+}
+#geopend .knop {
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 10px;
+  border-color: var(--limoen);
+  border-radius: 16px;
+  background: var(--limoen);
+  color: var(--marineblauw);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* De kaart vult de ruimte die onder de knoppen overblijft. zoeken.js meet --bovenkant-kaart.
+   Oudere browsers kennen svh niet en gebruiken de regel met vh. */
+#kaart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(150px, calc(100vh - var(--bovenkant-kaart, 420px) - 14px), 620px);
+  height: clamp(150px, calc(100svh - var(--bovenkant-kaart, 420px) - 14px), 620px);
+  background: #dfe5ec;
+  color: #10192b;
+}
+#kaart iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#kaart-tekst { max-width: 34ch; padding: 20px; font-size: 15px; text-align: center; }
+
+/* ---------- 5. Route ---------- */
+
+/* Route en Instellingen bestaan allebei uit losse vakken onder elkaar. */
+#scherm-route > section, #scherm-instellingen > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 20px 18px;
+  border: 1.5px solid var(--rand);
+  border-radius: 20px;
+  background: var(--vlak);
+  box-shadow: var(--schaduw);
+}
+
+#route-invoer { height: 52px; line-height: 1.4; resize: none; }
+
+#route-suggesties, #eindadres-suggesties { display: grid; gap: 8px; }
+#route-suggesties:empty, #eindadres-suggesties:empty { display: none; }
+.suggestie {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 9px 46px 9px 14px;
+  border: 1.5px solid var(--rand);
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
+}
+.suggestie .bijschrift { display: block; }
+.suggestie i { /* het plusje of vinkje rechts */
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tekst-accent);
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+#route-keuze { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.route-keuze-kop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#route-legen { padding: 4px 0; border: 0; font-size: 15px; }
+
+#route-stops li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--rand);
+}
+#route-stops .bijschrift { overflow-wrap: anywhere; }
+#route-stops button { flex: none; width: 44px; min-height: 44px; padding: 0; border: 0; font-size: 24px; line-height: 1; }
+
+#route-maken { min-height: 54px; font-size: 18px; }
+
+#route-openen { display: grid; gap: 10px; }
+#route-openen .knop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  border-color: var(--limoen);
+  background: var(--limoen);
+  color: var(--marineblauw);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+#route-volgorde li { border-top: 1px solid var(--rand); }
+#route-volgorde .bijschrift { display: block; }
+.stap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
+}
+.stap-nummer {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--blauw-vlak);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.stap[aria-pressed=true] .stap-nummer { background: var(--limoen); color: var(--marineblauw); }
+.stap-afstand { color: var(--tekst-zacht); font-size: 13px; line-height: 1.35; text-align: right; white-space: nowrap; }
+
+/* ---------- 6. Instellingen ---------- */
+
+#kolomkeuze, #punt-formulier { display: grid; gap: 14px; }
+.knoppenrij { display: flex; flex-wrap: wrap; gap: 10px; }
+.velden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+
+/* Het echte bestandsveld ligt onzichtbaar over de knop heen. */
+.bestandsknop { position: relative; display: inline-flex; align-items: center; }
+.bestandsknop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.bestandsknop:focus-within { outline: 3px solid var(--magenta); outline-offset: 2px; }
+
+#import-voorbeeld { font-size: 15px; }
+#import-voorbeeld li { padding: 8px 0; border-top: 1px solid var(--rand-invoer); overflow-wrap: anywhere; }
+
+/* ---------- 7. Kleine schermen ---------- */
+
+/* Telefoons */
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  h1 { font-size: 23px; }
+  h2 { font-size: 21px; }
+  .bijschrift { font-size: 14px; }
+  .inhoud { padding-inline: 14px; }
+
+  header { padding-block: 12px 38px; }
+  .bovenbalk { margin-bottom: 10px; }
+  .maker { margin-top: 1px; font-size: 12px; }
+  .bovenbalk-knoppen button { min-height: 40px; font-size: 15px; }
+  #route-knop { padding: 6px 13px; }
+  #instellingen-knop { padding: 6px 14px; }
+  #instellingen-knop.met-icoon { width: 42px; padding: 0; }
+  #instellingen-knop.met-icoon span { display: none; }
+
+  #zoekveld { height: 54px; padding-left: 46px; padding-right: 52px; border-radius: 17px; font-size: 20px; }
+  #zoekveld::placeholder { font-size: 17px; }
+  #zoekveld-legen { right: 4px; top: 4px; width: 46px; height: 46px; }
+  .vergrootglas { left: 15px; top: 16px; width: 21px; }
+  #aantal { margin-top: 7px; font-size: 14px; }
+
+  main { padding-top: 28px; }
+  main.inhoud { margin-top: -26px; }
+
+  #lijstkeuze { gap: 6px; margin-bottom: 16px; }
+  #lijstkeuze button { min-height: 42px; padding: 7px 6px; font-size: 14px; }
+
+  #lijst li { margin-bottom: 10px; padding: 11px 12px 11px 15px; }
+  #lijst b { font-size: 18px; }
+  .acties { gap: 0 10px; }
+  .tekstknop { min-height: 42px; font-size: 14px; }
+
+  #geopend li { gap: 2px 14px; padding: 14px 16px 4px; }
+  #geopend b { font-size: 28px; }
+  #geopend .afstand { right: 14px; top: 16px; font-size: 14px; }
+  #geopend .knop { min-height: 50px; margin-top: 8px; font-size: 18px; }
+
+  #scherm-route > section { padding: 16px 14px; }
+}
+
+/* Zo passen de vier tekstknoppen van het geopende punt op één regel. */
+@media (max-width: 400px) {
+  #geopend .acties { gap: 0 9px; }
+  #geopend .tekstknop { font-size: 13px; letter-spacing: -.01em; }
+}
+
+@media (max-width: 375px) {
+  #lijstkeuze svg { display: none; }
+}
+
+@media (max-width: 345px) {
+  .tekstknop { font-size: 13px; }
+  #geopend .niet-op-klein-scherm { display: none; }
+}
+
+/* ---------- 8. Gekantelde telefoon ---------- */
+
+/* Weinig hoogte: gegevens links en de kaart rechts. */
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
+  .inhoud { max-width: 1000px; }
+  header { padding-block: 8px 34px; }
+  .bovenbalk { margin-bottom: 6px; }
+  .maker, #aantal { display: none; }
+
+  #zoekveld { height: 46px; font-size: 18px; }
+  #zoekveld-legen { top: 0; width: 46px; height: 46px; }
+  .vergrootglas { top: 12px; }
+
+  #geopend-vak { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #geopend { align-self: center; }
+}
+
+/* Voor wie op het toestel minder beweging heeft ingesteld. */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
