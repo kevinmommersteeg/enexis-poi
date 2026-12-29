@@ -1,6 +1,6 @@
 // Bewaart de app op de telefoon, zodat zoeken ook zonder internet werkt.
 // Verhoog VERSIE bij elke wijziging, anders blijven telefoons de oude versie tonen.
-const VERSIE = 'enexis-poi-1.6';
+const VERSIE = 'enexis-poi-1.8';
 const BESTANDEN = ['./', 'index.html', 'data.js', 'manifest.webmanifest', 'icoon-180.png', 'icoon-192.png', 'icoon-512.png'];
 
 self.addEventListener('install', e => {
