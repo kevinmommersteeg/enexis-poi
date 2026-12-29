@@ -24,4 +24,4 @@ Zoek een netstation of verdeelkast en navigeer ernaartoe. Werkt op iPhone, Andro
 - In de buurt, Favorieten en station delen.
 - Keuze uit Google Maps, Apple Kaarten, Waze en Tesla.
 
-Persoonlijk project van Kevin Mommersteeg, geen officiële app van Enexis.
+Persoonlijk project van Kevin Mommersteeg, geen officiële app van Enexis. Denk ten alle tijden aan verkeersveiligheid, veiligheid is top prioriteit.
